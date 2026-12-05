@@ -45,7 +45,7 @@ A `Scope` implements `ScopeKey() string`. Built-in scopes:
 Use typed `Flag[V]` handles (`Active`, `Value`, `Set`, `Forget`) or `Manager` methods:
 
 - `mgr.Active(ctx, name, scope)` and `mgr.AllActive(ctx, scope)`
-- `flags.Value[V](ctx, mgr, name, scope)` (returns `flags.ErrTypeMismatch` if `V` does not match the flag's registered type, or `flags.ErrUnknownFlag` for undefined flags; when `flags.WithAllowUnknown()` is set, unknown flags resolve to `false`, so `Value[bool]` returns `false` while non-`bool` `Value[V]` returns `flags.ErrTypeMismatch`)
+- `flags.Value[V](ctx, mgr, name, scope)` (returns `flags.ErrTypeMismatch` if `V` does not match the flag's registered type, or `flags.ErrUnknownFlag` for undefined flags; `flags.WithAllowUnknown()` applies only to `Active`, `Set`, and `Forget`)
 - `mgr.Set(ctx, name, scope, value)`, `mgr.Activate`, `mgr.Deactivate`, `mgr.SetForEveryone`
 - `mgr.Forget(ctx, name, scope)` and `mgr.Purge(ctx, names...)`
 - `mgr.Names()` lists registered flag names; `mgr.Store()` returns the backing `Store`.
