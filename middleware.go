@@ -19,13 +19,21 @@ type requireConfig struct {
 // WithFallback sets the handler that runs instead of the route when the flag
 // is off. The default responds 404.
 func WithFallback(h http.Handler) RequireOption {
-	return func(c *requireConfig) { c.fallback = h }
+	return func(c *requireConfig) {
+		if h != nil {
+			c.fallback = h
+		}
+	}
 }
 
 // WithErrorHandler sets what happens when evaluating a flag fails. The
 // default responds 500.
 func WithErrorHandler(fn func(w http.ResponseWriter, r *http.Request, err error)) RequireOption {
-	return func(c *requireConfig) { c.onError = fn }
+	return func(c *requireConfig) {
+		if fn != nil {
+			c.onError = fn
+		}
+	}
 }
 
 func newRequireConfig(opts []RequireOption) requireConfig {
