@@ -9,10 +9,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/fletchhq/fletch/router"
+	"fletch.page/router"
 
-	"github.com/fletchhq/flags"
-	"github.com/fletchhq/flags/flagstest"
+	"fletch.page/flags"
+	"fletch.page/flags/flagstest"
 )
 
 type countingStore struct {

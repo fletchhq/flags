@@ -8,7 +8,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/fletchhq/flags"
+	"fletch.page/flags"
 )
 
 // RunStoreContract runs the behavior every flags.Store must have. factory

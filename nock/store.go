@@ -1,5 +1,5 @@
 // Package nock is a flags.Store backed by a SQL database through
-// github.com/fletchhq/fletch/nock. It works on SQLite and Postgres.
+// fletch.page/nock. It works on SQLite and Postgres.
 package nock
 
 import (
@@ -7,8 +7,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/fletchhq/flags"
-	fnock "github.com/fletchhq/fletch/nock"
+	"fletch.page/flags"
+	fnock "fletch.page/nock"
 )
 
 // TableName is the table the Store uses.

@@ -1,12 +1,12 @@
 # Flags
 
-`github.com/fletchhq/flags` provides typed feature flags for Go applications. The root package uses only the standard library and builds with `CGO_ENABLED=0`. Optional subpackages add SQLite/Postgres persistence through `fletch/nock` and test helpers.
+`fletch.page/flags` provides typed feature flags for Go applications. The root package uses only the standard library and builds with `CGO_ENABLED=0`. Optional subpackages add SQLite/Postgres persistence through `fletch/nock` and test helpers.
 
 ## Packages
 
-- `github.com/fletchhq/flags`: `Manager`, typed `Flag[V]` / `BoolFlag`, scopes, resolvers, `Store` / `MemStore`, request memoization, HTTP middleware, and template helpers. Zero external or database dependencies.
-- `github.com/fletchhq/flags/nock`: persistent SQLite and Postgres `Store` via `fletch/nock`, plus `Schema` and `Migrate` for the `feature_flags(flag, scope, value)` table with primary key `(flag, scope)`.
-- `github.com/fletchhq/flags/flagstest`: `New(tb)` returning `*Tester` (embedding `*flags.Manager` with `Force`, `ForceFor`, `Reset`) and `RunStoreContract(t, factory)` to verify custom `Store` implementations.
+- `fletch.page/flags`: `Manager`, typed `Flag[V]` / `BoolFlag`, scopes, resolvers, `Store` / `MemStore`, request memoization, HTTP middleware, and template helpers. Zero external or database dependencies.
+- `fletch.page/flags/nock`: persistent SQLite and Postgres `Store` via `fletch/nock`, plus `Schema` and `Migrate` for the `feature_flags(flag, scope, value)` table with primary key `(flag, scope)`.
+- `fletch.page/flags/flagstest`: `New(tb)` returning `*Tester` (embedding `*flags.Manager` with `Force`, `ForceFor`, `Reset`) and `RunStoreContract(t, factory)` to verify custom `Store` implementations.
 
 ## Defining Flags and Resolvers
 
@@ -70,10 +70,10 @@ variant, err := flags.ScopedValue[string](ctx, scoped, "theme")
 
 ### Nock Store (`flags/nock`)
 
-`github.com/fletchhq/flags/nock` stores overrides in SQLite or Postgres using `fletch/nock`. It defines the `feature_flags(flag, scope, value)` table with primary key `(flag, scope)`:
+`fletch.page/flags/nock` stores overrides in SQLite or Postgres using `fletch/nock`. It defines the `feature_flags(flag, scope, value)` table with primary key `(flag, scope)`:
 
 ```go
-import flagsnock "github.com/fletchhq/flags/nock"
+import flagsnock "fletch.page/flags/nock"
 
 if err := flagsnock.Migrate(ctx, db); err != nil {
 	return err
@@ -127,7 +127,7 @@ Pass a context from `WithRequestCache` so repeated checks in one template render
 
 ## Testing (`flagstest`)
 
-`github.com/fletchhq/flags/flagstest` provides two utilities:
+`fletch.page/flags/flagstest` provides two utilities:
 
 1. **`flagstest.New(tb)`**: creates a `*flagstest.Tester` backed by an isolated in-memory store. `*Tester` embeds `*flags.Manager`, so it drops straight into code expecting a `*flags.Manager`, and adds test overrides:
    - `Force(name, val)` to force a flag value globally.

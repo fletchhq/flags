@@ -6,7 +6,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/fletchhq/flags"
+	"fletch.page/flags"
 )
 
 // Tester is a flags.Manager on a MemStore for tests. Flags that are neither

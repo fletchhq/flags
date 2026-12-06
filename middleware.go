@@ -51,7 +51,7 @@ func newRequireConfig(opts []RequireOption) requireConfig {
 
 // Require returns middleware that serves the route only when the flag is
 // active for the request's scope, and the fallback (404 by default)
-// otherwise. It works with net/http and with github.com/fletchhq/fletch/router,
+// otherwise. It works with net/http and with fletch.page/router,
 // whose middleware are func(http.Handler) http.Handler. The request gets a
 // request cache if it has none.
 func Require(m *Manager, name string, scope ScopeFunc, opts ...RequireOption) func(http.Handler) http.Handler {

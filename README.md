@@ -5,7 +5,7 @@ Typed feature flags for Go services: boolean and rich-value flags, scoped overri
 Pure Go, `CGO_ENABLED=0`, with only the standard library in the root module. It works with any `net/http` router and is the feature-flag layer for [Fletch](https://github.com/fletchhq/fletch).
 
 ```go
-import "github.com/fletchhq/flags"
+import "fletch.page/flags"
 
 mgr := flags.NewManager(flags.NewMemStore())
 newCheckout := flags.DefineBool(mgr, "new_checkout", flags.Rollout(25))
@@ -24,9 +24,9 @@ active, err := newCheckout.Active(ctx, flags.UserScope(userID))
 
 | Package | Purpose | Dependencies |
 | --- | --- | --- |
-| `github.com/fletchhq/flags` | Manager, typed flags, scopes, resolvers, `Store`, `MemStore`, request memoization, HTTP middleware, template helpers | Standard library only |
-| `github.com/fletchhq/flags/nock` | Persistent SQLite and Postgres `Store` backed by `feature_flags(flag, scope, value)`, plus `Schema` and `Migrate` | `flags`, `fletch/nock` |
-| `github.com/fletchhq/flags/flagstest` | `*Tester` (`Force`, `ForceFor`, `Reset`) and `RunStoreContract` for custom stores | `flags` |
+| `fletch.page/flags` | Manager, typed flags, scopes, resolvers, `Store`, `MemStore`, request memoization, HTTP middleware, template helpers | Standard library only |
+| `fletch.page/flags/nock` | Persistent SQLite and Postgres `Store` backed by `feature_flags(flag, scope, value)`, plus `Schema` and `Migrate` | `flags`, `fletch/nock` |
+| `fletch.page/flags/flagstest` | `*Tester` (`Force`, `ForceFor`, `Reset`) and `RunStoreContract` for custom stores | `flags` |
 
 ## Docs & agent skills
 

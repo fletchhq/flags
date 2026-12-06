@@ -5,12 +5,12 @@ import (
 	"strings"
 	"testing"
 
-	fnock "github.com/fletchhq/fletch/nock"
-	"github.com/fletchhq/fletch/nock/sqlite"
+	fnock "fletch.page/nock"
+	"fletch.page/nock/sqlite"
 
-	"github.com/fletchhq/flags"
-	"github.com/fletchhq/flags/flagstest"
-	flagsnock "github.com/fletchhq/flags/nock"
+	"fletch.page/flags"
+	"fletch.page/flags/flagstest"
+	flagsnock "fletch.page/flags/nock"
 )
 
 func newDB(tb testing.TB) *sqlite.DB {

@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-const fletchRoot = "github.com/fletchhq/fletch"
+const fletchRoot = "fletch.page"
 
 func goList(t *testing.T, args ...string) []string {
 	t.Helper()
@@ -25,7 +25,7 @@ func TestRootPackageIsLean(t *testing.T) {
 	banned := []string{
 		fletchRoot + "/nock",
 		"database/sql",
-		"github.com/fletchhq/flags/nock",
+		"fletch.page/flags/nock",
 		"modernc.org",
 		"github.com/jackc",
 		"github.com/lib/pq",
@@ -38,7 +38,7 @@ func TestRootPackageIsLean(t *testing.T) {
 				t.Errorf("root package depends on %s", pkg)
 			}
 		}
-		if std != "true" && pkg != "github.com/fletchhq/flags" {
+		if std != "true" && pkg != "fletch.page/flags" {
 			t.Errorf("root package depends on non-standard package %s", pkg)
 		}
 	}

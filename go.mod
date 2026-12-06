@@ -1,11 +1,11 @@
-module github.com/fletchhq/flags
+module fletch.page/flags
 
 go 1.27
 
 require (
-	github.com/fletchhq/fletch/nock v0.3.0
-	github.com/fletchhq/fletch/nock/sqlite v0.3.0
-	github.com/fletchhq/fletch/router v0.3.0
+	fletch.page/nock v0.5.0
+	fletch.page/nock/sqlite v0.5.0
+	fletch.page/router v0.5.0
 )
 
 require (
